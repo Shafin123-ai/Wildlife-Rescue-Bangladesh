@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS wildlife_rescue CHARACTER SET utf8mb4;USE wildlife_rescue;
+CREATE TABLE rescue_reports(id INT AUTO_INCREMENT PRIMARY KEY,reference_code VARCHAR(24) UNIQUE NOT NULL,name VARCHAR(100) NOT NULL,email VARCHAR(150) NOT NULL,phone VARCHAR(30) NOT NULL,species VARCHAR(100) NOT NULL,incident_type VARCHAR(40) NOT NULL,location VARCHAR(255) NOT NULL,description TEXT NOT NULL,status ENUM('Submitted','Under Review','Rescue Dispatched','Resolved','Rejected') DEFAULT 'Submitted',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE admins(id INT AUTO_INCREMENT PRIMARY KEY,username VARCHAR(60) UNIQUE NOT NULL,password_hash VARCHAR(255) NOT NULL);
